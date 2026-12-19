@@ -42,10 +42,21 @@ export default function DishaExplainer({ scheme, user }: Props) {
     }
   }, [messages, thinking, open]);
 
+  // Reset ephemeral chat context when navigating to a different scheme
+  useEffect(() => {
+    setMessages([
+      {
+        role: "assistant",
+        content: `Namaste ${firstName}! I'm **Disha**, your AI Scheme Explainer. I've read all details of **${scheme.scheme_name}** — ask me anything about eligibility, benefits, required documents, or next steps!`,
+      },
+    ]);
+  }, [scheme.slug, scheme.scheme_name, firstName]);
+
   const sendQuestion = async (qText: string) => {
     const trimmed = qText.trim();
     if (!trimmed || thinking) return;
 
+    const priorHistory = messages.slice(-16);
     const nextHistory: Message[] = [...messages, { role: "user", content: trimmed }];
     setMessages(nextHistory);
     setInput("");
@@ -57,7 +68,7 @@ export default function DishaExplainer({ scheme, user }: Props) {
         scheme,
         userProfile: user,
         question: trimmed,
-        history: nextHistory.slice(-8),
+        history: priorHistory,
       });
       setMessages((prev) => [...prev, { role: "assistant", content: res.answer }]);
     } catch {
