@@ -126,6 +126,21 @@ export function stripMarkdown(text?: string | null): string {
     .trim();
 }
 
+/** Hide cached backend LLM error strings from user-facing eligibility banners */
+export function sanitizeEligibilityReason(reason?: string | null): string | null {
+  if (!reason) return null;
+  const trimmed = reason.trim();
+  if (!trimmed) return null;
+  if (
+    /check failed|error code|unknown request url|openai\/v1|traceback|status_code|\{\s*'error'/i.test(
+      trimmed
+    )
+  ) {
+    return null;
+  }
+  return trimmed;
+}
+
 export interface LocationClassification {
   tier: 0 | 1 | 2 | 3; // 0: District/Local, 1: User's State, 2: Central/All-India, 3: Other State
   label: string | null;

@@ -260,25 +260,25 @@ export default function SchemesPage() {
     <div className="min-h-screen bg-surface">
       <Navbar />
 
-      {/* ── hero search / filter header matching Dashboard palette ── */}
-      <div className="bg-gradient-to-br from-slate-950 via-[#001428] to-emerald-950 text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      {/* ── light search / filter header ── */}
+      <div className="bg-white border-b border-outline-variant/30">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
           <div className="mb-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-3">
-              <Zap size={11} />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant/50 text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-3">
+              <Zap size={11} className="text-secondary" />
               Instant Discovery · {user?.state ? `${user.state} Prioritized` : "Central & State"}
             </div>
-            <h1 className="font-display text-3xl md:text-4xl font-bold text-white tracking-tight mb-1.5">
+            <h1 className="font-display text-3xl md:text-4xl font-bold text-on-surface tracking-tight mb-1.5">
               Government Schemes
             </h1>
-            <p className="text-white/65 text-sm sm:text-base leading-relaxed">
+            <p className="text-on-surface-variant text-sm sm:text-base leading-relaxed">
               Your state &amp; district schemes appear first. Filter instantaneously by category, level, or target group.
             </p>
           </div>
 
           {/* search bar */}
           <div className="relative max-w-2xl mb-5">
-            <div className="bg-white rounded-xl border border-white/20 shadow-lg flex items-center gap-3 px-4 h-14 relative text-on-surface">
+            <div className="bg-surface-container-low/60 focus-within:bg-white rounded-xl border border-outline-variant/60 focus-within:border-black/40 shadow-sm flex items-center gap-3 px-4 h-14 relative text-on-surface transition">
               <div className="shrink-0 w-5 flex items-center justify-center z-10">
                 {searching ? (
                   <span className="block w-4 h-4 border-2 border-secondary border-t-transparent rounded-full animate-spin" />
@@ -323,8 +323,8 @@ export default function SchemesPage() {
                 className={cn(
                   "inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-semibold border transition-all",
                   localOnly
-                    ? "bg-emerald-400 text-[#001428] border-emerald-300 shadow-sm"
-                    : "bg-white/10 text-white border-white/15 hover:bg-white/20"
+                    ? "bg-black text-white border-black shadow-sm"
+                    : "bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-black"
                 )}
               >
                 <MapPin size={13} />
@@ -339,8 +339,8 @@ export default function SchemesPage() {
                 className={cn(
                   "px-4 py-1.5 rounded-full text-sm font-semibold border transition-all",
                   level === l
-                    ? "bg-white text-[#001428] border-white shadow-sm"
-                    : "bg-white/10 text-white border-white/15 hover:bg-white/20"
+                    ? "bg-black text-white border-black shadow-sm"
+                    : "bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-black"
                 )}
               >
                 {l}
@@ -348,11 +348,11 @@ export default function SchemesPage() {
             ))}
 
             <div className="ml-auto flex items-center gap-2">
-              <label className="text-xs text-white/60 hidden sm:inline">Sort:</label>
+              <label className="text-xs text-on-surface-variant hidden sm:inline">Sort:</label>
               <select
                 value={sortMode}
                 onChange={(e) => setSortMode(e.target.value as SortMode)}
-                className="bg-white/10 border border-white/15 text-white text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none [&>option]:text-slate-900"
+                className="bg-white border border-slate-300 text-slate-800 text-xs font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:border-black"
               >
                 <option value="recommended">Local &amp; Best Match</option>
                 <option value="match">Highest Match %</option>
@@ -363,7 +363,7 @@ export default function SchemesPage() {
 
           {/* quick target group chips */}
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-white/50 shrink-0">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant shrink-0">
               For:
             </span>
             {QUICK_PERSONAS.map((p) => {
@@ -373,10 +373,10 @@ export default function SchemesPage() {
                   key={p.label}
                   onClick={() => setPersonaKeyword(active ? null : p.keyword)}
                   className={cn(
-                    "shrink-0 px-3 py-1 rounded-full text-xs font-medium border transition-all",
+                    "shrink-0 px-3 py-1 rounded-full text-xs font-semibold border transition-all",
                     active
-                      ? "bg-emerald-400 text-[#001428] border-emerald-300 font-semibold"
-                      : "bg-white/[0.06] text-white/80 border-white/10 hover:bg-white/15"
+                      ? "bg-black text-white border-black shadow-sm"
+                      : "bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-black"
                   )}
                 >
                   {p.label}
@@ -406,17 +406,17 @@ export default function SchemesPage() {
                 </span>
               )}
               {category && (
-                <span className="text-xs bg-primary text-white px-3 py-1 rounded-full font-medium">
+                <span className="text-xs bg-black text-white px-3 py-1 rounded-full font-medium">
                   {category}
                 </span>
               )}
               {level && (
-                <span className="text-xs bg-surface-container-high text-on-surface px-3 py-1 rounded-full font-medium">
+                <span className="text-xs bg-black text-white px-3 py-1 rounded-full font-medium">
                   {level}
                 </span>
               )}
               {personaKeyword && (
-                <span className="text-xs bg-secondary text-white px-3 py-1 rounded-full font-medium">
+                <span className="text-xs bg-black text-white px-3 py-1 rounded-full font-medium">
                   {QUICK_PERSONAS.find((p) => p.keyword === personaKeyword)?.label}
                 </span>
               )}

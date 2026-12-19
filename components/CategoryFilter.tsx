@@ -35,8 +35,8 @@ export default function CategoryFilter({ selected, onChange }: Props) {
         className={cn(
           "shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all whitespace-nowrap border",
           !selected
-            ? "bg-primary text-on-primary border-primary shadow-sm"
-            : "bg-surface-container-lowest text-on-surface-variant border-outline-variant/60 hover:border-secondary/50 hover:text-on-surface"
+            ? "bg-black text-white border-black shadow-sm"
+            : "bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-black"
         )}
       >
         All Schemes
@@ -53,8 +53,8 @@ export default function CategoryFilter({ selected, onChange }: Props) {
             className={cn(
               "shrink-0 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all whitespace-nowrap border",
               isActive
-                ? "bg-secondary text-on-secondary border-secondary shadow-sm"
-                : "bg-surface-container-lowest text-on-surface-variant border-outline-variant/60 hover:border-secondary/50 hover:text-on-surface hover:bg-surface-container-low"
+                ? "bg-black text-white border-black shadow-sm"
+                : "bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-black hover:bg-slate-50"
             )}
           >
             <CategoryIcon

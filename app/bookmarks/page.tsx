@@ -113,8 +113,8 @@ export default function BookmarksPage() {
                   className={cn(
                     "px-3.5 py-1.5 rounded-full text-xs font-semibold border transition",
                     statusFilter === st
-                      ? "bg-primary text-white border-primary"
-                      : "bg-white text-on-surface-variant border-outline-variant/60 hover:border-secondary/50"
+                      ? "bg-black text-white border-black shadow-sm"
+                      : "bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-black"
                   )}
                 >
                   {st === "all"

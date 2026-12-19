@@ -263,7 +263,7 @@ export default function DashboardPage() {
                       {longFeed.length}
                     </span>
                     <span className="text-xs text-white/55 mt-1 uppercase tracking-wide">
-                      feed schemes
+                      schemes
                     </span>
                   </div>
                 )}
@@ -355,8 +355,8 @@ export default function DashboardPage() {
                   className={cn(
                     "px-3 py-1.5 rounded-full text-xs font-semibold border transition-all",
                     scopeFilter === tab.id
-                      ? "bg-primary text-white border-primary shadow-sm"
-                      : "bg-surface-container-lowest text-on-surface-variant border-outline-variant/60 hover:border-secondary/50"
+                      ? "bg-black text-white border-black shadow-sm"
+                      : "bg-white text-slate-700 border-slate-300 hover:border-slate-500 hover:text-black"
                   )}
                 >
                   {tab.label}

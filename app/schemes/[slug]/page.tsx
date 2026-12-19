@@ -10,7 +10,7 @@ import Navbar from "@/components/Navbar";
 import CategoryIcon from "@/components/CategoryIcon";
 import SchemeMarkdown from "@/components/SchemeMarkdown";
 import DishaExplainer from "@/components/DishaExplainer";
-import { cn, classifySchemeLocation, stripMarkdown } from "@/lib/utils";
+import { cn, classifySchemeLocation, stripMarkdown, sanitizeEligibilityReason } from "@/lib/utils";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -173,6 +173,9 @@ export default function SchemeDetailPage() {
   const compared = isCompared(scheme.id);
   const loc = classifySchemeLocation(scheme, user?.state, user?.district);
   const levelPill = LEVEL_PILL[scheme.level] || "bg-surface-container text-on-surface-variant";
+  const cleanEligibilityReason = sanitizeEligibilityReason(scheme.eligibility_reason);
+  const showEligibilityStatus =
+    scheme.eligible === true || (scheme.eligible === false && cleanEligibilityReason !== null);
 
   const handleBookmarkToggle = () => {
     const added = toggleBookmark(scheme);
@@ -263,7 +266,7 @@ export default function SchemeDetailPage() {
               <span className="text-[11px] px-2.5 py-1 rounded-full bg-secondary/10 text-secondary border border-secondary/20 font-semibold">
                 {scheme.scheme_category}
               </span>
-              {scheme.eligible !== undefined && (
+              {showEligibilityStatus && (
                 <span
                   className={cn(
                     "text-[11px] px-2.5 py-1 rounded-full font-semibold flex items-center gap-1",
@@ -287,7 +290,7 @@ export default function SchemeDetailPage() {
                 <h1 className="font-display text-xl md:text-2xl font-bold text-on-surface leading-tight mb-2">
                   {scheme.scheme_name}
                 </h1>
-                {scheme.eligibility_reason && (
+                {cleanEligibilityReason && (
                   <p
                     className={cn(
                       "text-[12px] px-3 py-1.5 rounded-xl inline-block border",
@@ -296,7 +299,7 @@ export default function SchemeDetailPage() {
                         : "bg-surface-container text-on-surface-variant border-outline-variant/40"
                     )}
                   >
-                    {scheme.eligibility_reason}
+                    {cleanEligibilityReason}
                   </p>
                 )}
               </div>
@@ -372,9 +375,6 @@ export default function SchemeDetailPage() {
             </div>
           </div>
         </div>
-
-        {/* ── Disha AI Scheme Explainer ── */}
-        <DishaExplainer scheme={scheme} user={user} />
 
         {/* ── detail sections (with fixed markdown & list formatting) ── */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
@@ -465,6 +465,9 @@ export default function SchemeDetailPage() {
         </button>
       </div>
       <div className="sm:hidden h-20" />
+
+      {/* ── Disha AI Scheme Explainer (side pop-up) ── */}
+      <DishaExplainer scheme={scheme} user={user} />
     </div>
   );
 }

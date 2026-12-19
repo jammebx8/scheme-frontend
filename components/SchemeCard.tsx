@@ -5,7 +5,7 @@ import { Scheme } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { useBookmarks } from "@/lib/bookmarks";
 import { useCompare } from "@/lib/compare";
-import { cn, stripMarkdown, classifySchemeLocation } from "@/lib/utils";
+import { cn, stripMarkdown, classifySchemeLocation, sanitizeEligibilityReason } from "@/lib/utils";
 import { CheckCircle2, XCircle, ArrowRight, Bookmark, MapPin, Scale } from "lucide-react";
 import CategoryIcon from "@/components/CategoryIcon";
 import toast from "react-hot-toast";
@@ -108,6 +108,7 @@ export default function SchemeCard({ scheme, showEligibility = false, compact = 
   const loc = classifySchemeLocation(scheme, user?.state, user?.district);
   const cleanDetails = stripMarkdown(scheme.summary || scheme.details);
   const cleanBenefits = stripMarkdown(scheme.benefits_simple || scheme.benefits);
+  const cleanEligReason = sanitizeEligibilityReason(scheme.eligibility_reason);
 
   const handleBookmark = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -208,7 +209,7 @@ export default function SchemeCard({ scheme, showEligibility = false, compact = 
               </div>
               {typeof scheme.match_score === "number" && <MatchBadge score={scheme.match_score} />}
               {showEligibility &&
-                scheme.eligible !== undefined &&
+                (scheme.eligible === true || (scheme.eligible === false && cleanEligReason !== null)) &&
                 (scheme.eligible ? (
                   <CheckCircle2 size={15} className="text-secondary" />
                 ) : (
@@ -225,7 +226,7 @@ export default function SchemeCard({ scheme, showEligibility = false, compact = 
           )}
 
           {/* eligibility reason */}
-          {showEligibility && scheme.eligibility_reason && (
+          {showEligibility && cleanEligReason && (
             <div
               className={cn(
                 "text-[11px] px-2.5 py-1.5 rounded-lg mb-3 leading-snug border",
@@ -234,7 +235,7 @@ export default function SchemeCard({ scheme, showEligibility = false, compact = 
                   : "bg-surface-container-low text-on-surface-variant border-outline-variant/40"
               )}
             >
-              {scheme.eligibility_reason}
+              {cleanEligReason}
             </div>
           )}
 
